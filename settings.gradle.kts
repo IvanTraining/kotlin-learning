@@ -18,6 +18,5 @@ plugins {
 }
 rootProject.name = "202608-ok-marketplace"
 
-includeBuild("m1l1-first")
 includeBuild("academic-modules")
 includeBuild("project-modules")

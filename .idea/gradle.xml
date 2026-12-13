@@ -17,11 +17,6 @@
                   <project path="$PROJECT_DIR$/build-plugin" />
                 </projects>
               </build>
-              <build path="$PROJECT_DIR$/m1l1-first" name="m1l1-first">
-                <projects>
-                  <project path="$PROJECT_DIR$/m1l1-first" />
-                </projects>
-              </build>
               <build path="$PROJECT_DIR$/plugins" name="plugins">
                 <projects>
                   <project path="$PROJECT_DIR$/plugins" />
@@ -30,6 +25,9 @@
               <build path="$PROJECT_DIR$/project-modules" name="project-modules">
                 <projects>
                   <project path="$PROJECT_DIR$/project-modules" />
+                  <project path="$PROJECT_DIR$/project-modules/recipe-api" />
+                  <project path="$PROJECT_DIR$/project-modules/recipe-common" />
+                  <project path="$PROJECT_DIR$/project-modules/recipe-mappers" />
                 </projects>
               </build>
             </builds>
@@ -42,9 +40,11 @@
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/academic-modules" />
             <option value="$PROJECT_DIR$/build-plugin" />
-            <option value="$PROJECT_DIR$/m1l1-first" />
             <option value="$PROJECT_DIR$/plugins" />
             <option value="$PROJECT_DIR$/project-modules" />
+            <option value="$PROJECT_DIR$/project-modules/recipe-api" />
+            <option value="$PROJECT_DIR$/project-modules/recipe-common" />
+            <option value="$PROJECT_DIR$/project-modules/recipe-mappers" />
           </set>
         </option>
       </GradleProjectSettings>

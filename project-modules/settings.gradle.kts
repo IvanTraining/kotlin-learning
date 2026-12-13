@@ -8,6 +8,9 @@ pluginManagement {
 }
 
 rootProject.name = "project-modules"
+include("recipe-api")
+include("recipe-common")
+include("recipe-mappers")
 
 dependencyResolutionManagement {
     repositories {
