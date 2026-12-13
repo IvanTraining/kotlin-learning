@@ -1,25 +1,69 @@
-# 202608-ok-marketplace
+# Recipe Book (Книга рецептов)
+
+## Краткое описание проекта
+**Recipe Book** — это бэкенд-приложение для ведения кулинарной книги.
+Проект позволяет пользователям находить рецепты по заданным критериям, а также добавлять свои рецепты.
+Определена **одна ключевая сущность — Рецепт (Recipe)**.
+
+**Стек технологий:** Kotlin, Spring Boot, PostgreSQL, Gradle, OpenAPI
+
+## Целевая аудитория
+Приложение предназначено для пользователей которым интересна и нравится тема приготовления пищи,
+а также тем, кто просто желает научиться готовить.
+1. **Новичок** : Не умеет готовить, боится испортить продукты. Нужны чёткие пошаговые инструкции.
+
+2. **Опытный кулинар** : Имеет много своих рецептов, записанных на бумаге. Хочет всё хранить в цифровом виде.
+
+3. **Обычный человек умеющий готовить, с высокой занятостью** :
+   Важно быстро найти рецепт по названию или времени приготовления.
+
+## MVP
+В первую версию войдет функционал CRUD для сущности **Рецепт**:
+1. Создание нового рецепта.
+2. Получение списка всех рецептов (с возможностью фильтрации по названию).
+3. Обновление существующего рецепта.
+4. Удаление рецепта.
+5. Получение рецепта по ID.
+
+## API
+
+#### 1. Сущности
+
+| Сущность | Описание | Поля |
+| :--- | :--- | :--- |
+| **Recipe** | Рецепт блюда | `id` (Long), `name` (String), `description` (String), `cookingTime` (Int, минуты), `createdAt` (LocalDateTime) |
 
 
-This project uses [Gradle](https://gradle.org/).
-To build and run the application, use the *Gradle* tool window by clicking the Gradle icon in the right-hand toolbar,
-or run it directly from the terminal:
+#### 2. Бизнес-функции (методы)
+**CRUDS для объявлений**
 
-* Run `./gradlew run` to build and run the application.
-* Run `./gradlew build` to only build the application.
-* Run `./gradlew check` to run all checks, including tests.
-* Run `./gradlew clean` to clean all build outputs.
+**`recipe.create`** - Создание нового рецепта
 
-Note the usage of the Gradle Wrapper (`./gradlew`).
-This is the suggested way to use Gradle in production projects.
+**`recipe.update`** - Обновление существующего рецепта
 
-[Learn more about the Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html).
+**`recipe.read`** - Получение информации о рецепте
 
-[Learn more about Gradle tasks](https://docs.gradle.org/current/userguide/command_line_interface.html#common_tasks).
+**`recipe.delete`** - Удаление рецепта
+
+**`recipe.search`** - Поиск рецепта
+- *Фильтры*: По названию рецепта и времени приготовления.
 
 
-This project follows the suggested multi-module setup and consists of the `app` and `utils` subprojects.
-The shared build logic was extracted to a convention plugin located in `buildSrc`.
+## Архитектурное видение приложения
+Слоистая архитектура приложения с разделением на независимые Gradle-модули:
 
-This project uses a version catalog (see `gradle/libs.versions.toml`) to declare and version dependencies
-and both a build cache and a configuration cache (see `gradle.properties`).
+1. **Основной модуль (App)** содержит бизнес-логику и реализацию:
+   * `Controllers` — принимают HTTP-запросы от клиента.
+   * `Mappers` — преобразует транспортные модели (DTO) во внутренние модели и обратно.
+   * `Services` — содержат бизнес-логику приложения.
+   * `Repositories` — взаимодействие с базой данных (PostgreSQL).
+2. **Модуль `recipe-api`** — содержит транспортные модели (DTO) и интерфейсы, сгенерированные из спецификации OpenAPI.
+3. **Модуль `recipe-common`** — содержит внутренние модели, описывающие структуру хранения данных в БД.
+
+**Поток данных:** Клиент отправляет JSON ➡️ 
+Controller принимает и передает в Mapper ➡️ 
+Mapper переводит DTO в Entity и отдает Service ➡️ 
+Service обрабатывает логику и передает Repository ➡️ 
+Repository сохраняет Entity в PostgreSQL.
+
+architecture![Архитектурная схема приложения](docs/images/architecture.png)
