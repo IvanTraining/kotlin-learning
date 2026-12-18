@@ -1,0 +1,185 @@
+openapi: 3.0.3
+info:
+  title: Recipe Book API
+  description: API для приложения "Книга рецептов"
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api
+paths:
+  /recipes:
+    get:
+      summary: Получить список рецептов
+      operationId: getRecipes
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipeListResponse'
+    post:
+      summary: Создать новый рецепт
+      operationId: createRecipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRecipeRequest'
+      responses:
+        '201':
+          description: Рецепт создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipeSingleResponse'
+
+  /recipes/{id}:
+    get:
+      summary: Получить рецепт по ID
+      operationId: getRecipesById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipeSingleResponse'
+        '404':
+          description: Рецепт не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseResult'
+
+    delete:
+      summary: Удалить рецепт по ID
+      operationId: deleteRecipe
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Рецепт удален
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseResult'
+
+    patch:
+      summary: Обновить рецепт по ID
+      operationId: updateRecipe
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRecipeRequest'
+      responses:
+        '200':
+          description: Рецепт обновлен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipeSingleResponse'
+
+components:
+  schemas:
+    RecipeDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        description:
+          type: string
+        type:
+          $ref: '#/components/schemas/DishType'
+        cookingTime:
+          type: integer
+
+    DishType:
+      type: string
+      description: 'Тип блюда'
+      enum:
+        - soup
+        - main_course
+        - appetizer
+        - dessert
+        - salad
+        - breakfast
+
+    ResponseResult:
+      type: object
+      description: 'Результат Response'
+      properties:
+        status:
+          type: string
+        message:
+          type: string
+
+    CreateRecipeRequest:
+      type: object
+      required:
+        - name
+        - description
+        - type
+        - cookingTime
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        type:
+          $ref: '#/components/schemas/DishType'
+        cookingTime:
+          type: integer
+
+    RecipeSingleResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/RecipeDto'
+        result:
+          $ref: '#/components/schemas/ResponseResult'
+
+    RecipeListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeDto'
+        result:
+          $ref: '#/components/schemas/ResponseResult'
+
+    UpdateRecipeRequest:
+      type: object
+      description: 'Модель обновления рецепта'
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        cookingTime:
+          type: integer
